@@ -3,13 +3,14 @@
 
     python3 tools/build.py --icons PATH   (PATH = @phosphor-icons/core/assets/fill)
 
-Writes index.html (general) and one folder per hotel in HOTELS, e.g. movenpick-petra/.
+Writes one folder per hotel in HOTELS, e.g. movenpick-petra/. The general deck (index.html)
+is only replaced with --general; its redesign is waiting for approval.
 To add a client, add an entry to HOTELS.
 """
 import argparse, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ap = argparse.ArgumentParser(); ap.add_argument('--icons', required=True); 
+ap = argparse.ArgumentParser(); ap.add_argument('--icons', required=True); ap.add_argument('--general', action='store_true', help='also rebuild the general deck, index.html'); 
 args = ap.parse_args()
 
 def ic(name):
@@ -101,7 +102,8 @@ def page(slides, base, title, desc):
     body = '\n\n'.join(s.replace('{pg}', f'{i:02d}') for i, s in enumerate(slides, 1))
     return t.replace('{{SLIDES}}', body).replace('{{TITLE}}', title).replace('{{DESC}}', desc).replace('{base}', base)
 
-(ROOT / 'index.html').write_text(page([cover(None), about(), pathway(), app(), reach(), start(), thanks()], '',
+if args.general:
+    (ROOT / 'index.html').write_text(page([cover(None), about(), pathway(), app(), reach(), start(), thanks()], '',
     'Tadawa Introduction', 'Connecting people to their family doctor, in the app and in our clinics.'))
 for key, h in HOTELS.items():
     out = ROOT / f'movenpick-{key}'; out.mkdir(exist_ok=True)
