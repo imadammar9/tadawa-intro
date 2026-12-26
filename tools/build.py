@@ -51,7 +51,7 @@ def about():
     n = lambda x: f' data-count="{x}" data-suf="+"'
     return slide('light', f'''<div class="pad">{head('About Tadawa', 'A <em>3 in 1</em> healthcare solution')}
 <div class="grid3">{card('stethoscope', 'Primary healthcare', 'Family medicine as the first point of care.')}{card('device-mobile', 'Remote access', 'A doctor through the Tadawa app, day or night.', True)}{card('map-pin', 'Care beyond the capital', 'Bringing doctors closer to the areas that need them.')}</div>
-<div class="stats">{st('15+', 'Family medicine specialists', n(15))}{st('6,000+', 'Registered users', n(6000))}{st('4,000+', 'Visits conducted', n(4000))}{st('24/7', 'Doctors on duty')}</div></div>''')
+<div class="stats">{st('15+', 'Family medicine specialists', n(15))}{st('6,000+', 'Registered users', n(6000))}{st('5,000+', 'Visits conducted', n(5000))}{st('24/7', 'Doctors on duty')}</div></div>''')
 
 def pathway():
     arw = ic('caret-right')
@@ -69,7 +69,7 @@ def app():
 <div class="ways">{way('lightning', 'Treat Me Now', 'The next available family doctor joins by video. No booking.', ' hero')}{way('video-camera', 'Remote visit', 'Book a video appointment with the doctor you choose.')}{way('first-aid-kit', 'Clinic visit', 'Book an in-person visit from the same app.')}</div>
 <div class="chips" data-a>{''.join(map(chip, ['Prescriptions', 'Lab requests', 'Sick leave', 'Referrals', 'Medical records', 'Chronic care']))}</div>
 <p class="note" data-a>Not for emergencies. In an emergency, call 911 or go to the nearest hospital.</p></div>
-<div class="phone" data-a><img src="{{base}}img/app-health.jpg" alt="My Health in the Tadawa app: family doctor, care plan, medications and appointments"></div></div>''')
+<div class="phone" data-a><img src="{{base}}img/app-home.jpg" alt="Tadawa app home screen: Treat Me, Clinic visit and Remote visit"></div></div>''')
 
 def reach():
     ns = [('', 'map-pin', 'Amman', 'Primary care clinic', 'Open'), ('', 'map-pin', 'Al Tafileh', 'Medical center', 'Open'), ('', 'map-pin', 'Irbid', 'Partner clinic', 'Open'), ('soon', 'map-pin', 'Aqaba', 'Our next launch', 'Opening soon')]
